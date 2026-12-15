@@ -31,3 +31,7 @@ python3 scripts/try.py otanie fi
 ```
 
 `tests/kalman.json` is a real API answer, saved on 2026-12-15.
+
+## License
+
+MIT
