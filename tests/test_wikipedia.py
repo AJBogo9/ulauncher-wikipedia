@@ -1,8 +1,11 @@
+import io
 import json
+import re
 from pathlib import Path
 
 import pytest
 
+import wikipedia
 from wikipedia import Article, article_url, parse, search_url
 
 # a real response for "kalman", limit 3, saved 2026-12-15
@@ -53,3 +56,16 @@ def test_bad_language_falls_back_to_english(lang):
 
 def test_language_is_trimmed_and_lowercased():
     assert article_url(" FI ", "X") == "https://fi.wikipedia.org/wiki/X"
+
+
+def test_search_sends_user_agent_with_contact_url(monkeypatch):
+    # wikimedia allows 10 requests a minute without contact info, 200 with it
+    sent = []
+
+    def fake_urlopen(request, timeout):
+        sent.append(request)
+        return io.BytesIO(b'{"pages": []}')
+
+    monkeypatch.setattr(wikipedia, "urlopen", fake_urlopen)
+    wikipedia.search("x", "en", 1)
+    assert re.search(r"\(https://\S+\)", sent[0].get_header("User-agent"))

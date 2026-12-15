@@ -8,8 +8,8 @@ from dataclasses import dataclass
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
-# generic client name, no contact details
-USER_AGENT = "ulauncher-wikipedia/0.1"
+# contact url lifts wikimedia's limit from 10 to 200 requests a minute
+USER_AGENT = "ulauncher-wikipedia/0.1 (https://github.com/AJBogo9/ulauncher-wikipedia)"
 TIMEOUT = 5
 
 
