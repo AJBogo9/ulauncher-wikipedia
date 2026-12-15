@@ -1,0 +1,22 @@
+{
+  "api_version": "^3.0",
+  "authors": "Andreas Bogossian",
+  "name": "Wikipedia",
+  "description": "Search Wikipedia article titles as you type and open them in Wike",
+  "icon": "com.github.hugolabe.Wike",
+  "triggers": {
+    "wiki": {
+      "name": "Wikipedia",
+      "description": "Search Wikipedia article titles",
+      "default_keyword": "w"
+    }
+  },
+  "preferences": {
+    "language": {
+      "name": "Wikipedia language",
+      "description": "Language code, as in fi.wikipedia.org",
+      "type": "input",
+      "default_value": "en"
+    }
+  }
+}
